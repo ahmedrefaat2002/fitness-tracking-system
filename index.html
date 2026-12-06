@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8b1e3f">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <title>Fitness Tracker | Wellness Dashboard</title>
+</head>
+<body>
+    <header>
+        <p class="header-kicker">Your wellness dashboard</p>
+        <h1>Fitness Tracker</h1>
+        <p>Build healthy habits. Track every step. Celebrate your progress.</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#workouts">Workouts</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#goals">Goals</a>
+        <a href="#progress">Progress</a>
+    </nav>
+
+    <main>
+        <section id="dashboard">
+            <h2>My Dashboard</h2>
+            <p>Track your daily activity, meals, and progress in one place.</p>
+        </section>
+
+        <section id="workouts">
+            <h2>Exercise Tracking</h2>
+            <form id="workoutForm">
+                <label for="exercise">Exercise name</label>
+                <input type="text" id="exercise" name="exercise" placeholder="e.g. Morning walk" required maxlength="60">
+
+                <label for="duration">Duration (minutes)</label>
+                <input type="number" id="duration" name="duration" min="1" step="1" required>
+
+                <label for="calories">Calories burned</label>
+                <input type="number" id="calories" name="calories" min="0" step="1" required>
+
+                <label for="workoutDate">Date</label>
+                <input type="date" id="workoutDate" name="date" required>
+
+                <button type="submit">Add workout</button>
+            </form>
+            <div class="log-heading">
+                <h3>Recent workouts</h3>
+                <span>Latest 8</span>
+            </div>
+            <ul id="workoutList" class="entry-list" aria-live="polite"></ul>
+        </section>
+
+        <section id="nutrition">
+            <h2>Food & Nutrition</h2>
+            <form id="mealForm">
+                <label for="mealType">Meal</label>
+                <select id="mealType" name="mealType" required>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Snack">Snack</option>
+                </select>
+
+                <label for="food">Food name</label>
+                <input type="text" id="food" name="food" placeholder="e.g. Oatmeal and berries" required maxlength="80">
+
+                <label for="foodCalories">Calories</label>
+                <input type="number" id="foodCalories" name="calories" min="0" step="1" required>
+
+                <label for="foodProtein">Protein (grams)</label>
+                <input type="number" id="foodProtein" name="protein" min="0" step="1" value="0" required>
+
+                <label for="mealDate">Date</label>
+                <input type="date" id="mealDate" name="date" required>
+
+                <button type="submit">Add meal</button>
+            </form>
+            <div class="log-heading">
+                <h3>Recent meals</h3>
+                <span>Latest 8</span>
+            </div>
+            <ul id="mealList" class="entry-list" aria-live="polite"></ul>
+        </section>
+
+        <section id="goals">
+            <h2>Daily Goals</h2>
+            <p class="section-intro">Set personal targets to see how you are doing each day.</p>
+            <form id="goalsForm" class="goals-form">
+                <label for="activityGoal">Active minutes</label>
+                <input type="number" id="activityGoal" name="activityGoal" min="1" step="1" required>
+
+                <label for="calorieGoal">Food calories</label>
+                <input type="number" id="calorieGoal" name="calorieGoal" min="1" step="1" required>
+
+                <label for="proteinGoal">Protein (grams)</label>
+                <input type="number" id="proteinGoal" name="proteinGoal" min="1" step="1" required>
+
+                <button type="submit">Save goals</button>
+            </form>
+            <div class="goal-list">
+                <div class="goal-item">
+                    <div class="goal-label"><strong>Activity</strong><span id="activityGoalText"></span></div>
+                    <div class="progress-track" role="progressbar" aria-label="Daily activity goal" aria-valuemin="0" aria-valuemax="100">
+                        <div id="activityGoalBar" class="progress-fill"></div>
+                    </div>
+                    <p id="activityGoalSummary" class="goal-summary"></p>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-label"><strong>Food calories</strong><span id="calorieGoalText"></span></div>
+                    <div class="progress-track" role="progressbar" aria-label="Daily food calorie target" aria-valuemin="0" aria-valuemax="100">
+                        <div id="calorieGoalBar" class="progress-fill"></div>
+                    </div>
+                    <p id="calorieGoalSummary" class="goal-summary"></p>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-label"><strong>Protein</strong><span id="proteinGoalText"></span></div>
+                    <div class="progress-track" role="progressbar" aria-label="Daily protein goal" aria-valuemin="0" aria-valuemax="100">
+                        <div id="proteinGoalBar" class="progress-fill"></div>
+                    </div>
+                    <p id="proteinGoalSummary" class="goal-summary"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="progress">
+            <div class="progress-heading">
+                <div>
+                    <h2>My Progress</h2>
+                    <p>Daily totals and your activity over the last seven days.</p>
+                </div>
+                <label class="date-filter" for="progressDate">
+                    View date
+                    <input type="date" id="progressDate">
+                </label>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">Workouts</span>
+                    <strong id="workoutCount">0</strong>
+                    <span class="stat-unit">sessions</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Active time</span>
+                    <strong id="workoutMinutes">0</strong>
+                    <span class="stat-unit">minutes</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Calories burned</span>
+                    <strong id="caloriesBurned">0</strong>
+                    <span class="stat-unit">kcal</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Food calories</span>
+                    <strong id="caloriesEaten">0</strong>
+                    <span class="stat-unit">kcal</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Protein</span>
+                    <strong id="proteinEaten">0</strong>
+                    <span class="stat-unit">grams</span>
+                </article>
+            </div>
+
+            <div class="chart-heading">
+                <h3>Workout minutes</h3>
+                <span>7-day view</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="weeklyChart" role="img" aria-label="Workout minutes over the last seven days"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <p id="appStatus" class="app-status" role="status" aria-live="polite"></p>
+
+    <footer>
+        <p class="developer-credit">Developed by Ahmed Refaat</p>
+        <p>Your activity and food entries are saved in this browser.</p>
+    </footer>
+</body>
+</html>
